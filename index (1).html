@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StaffiOffical — сайты и видеомонтаж</title>
+<style>
+  :root{
+    --void:#0b0c0f;
+    --panel:#15171c;
+    --panel2:#191c22;
+    --line:#23262e;
+    --white:#f2f3f5;
+    --grey:#8a8d96;
+    --acid:#c9ff4d;
+    --coral:#ff6b4a;
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 15% -10%, rgba(201,255,77,0.08), transparent 40%),
+      radial-gradient(circle at 90% 5%, rgba(255,107,74,0.08), transparent 40%),
+      var(--void);
+    color:var(--white);
+    font-family:var(--font-body);
+    line-height:1.6;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+  a{color:inherit;}
+
+  header{padding:26px 0; border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(11,12,15,0.85); backdrop-filter:blur(8px); z-index:10;}
+  header .wrap{display:flex; justify-content:space-between; align-items:center;}
+  .brand{font-family:var(--font-display); font-size:19px;}
+  nav{display:flex; gap:24px;}
+  nav a{font-size:13px; color:var(--grey); text-decoration:none;}
+  nav a:hover{color:var(--white);}
+
+  .hero{padding:80px 0 60px; text-align:center;}
+  .avatar{width:80px; height:80px; border-radius:50%; margin:0 auto 22px; background:linear-gradient(135deg,var(--acid),var(--coral)); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:30px; color:var(--void); font-weight:700;}
+  .hero h1{font-family:var(--font-display); font-size:clamp(30px,5vw,44px); font-weight:400; max-width:600px; margin:0 auto 16px;}
+  .hero h1 span{color:var(--acid);}
+  .hero p{color:var(--grey); max-width:480px; margin:0 auto 28px; font-size:16px;}
+  .badges{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:32px;}
+  .badge{font-size:11px; letter-spacing:0.04em; text-transform:uppercase; color:var(--acid); border:1px solid rgba(201,255,77,0.3); padding:5px 12px; border-radius:999px;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{padding:13px 26px; border-radius:10px; text-decoration:none; font-size:14px; font-weight:600;}
+  .btn.primary{background:var(--acid); color:var(--void);}
+  .btn.ghost{border:1px solid var(--line); color:var(--white);}
+  .btn.ghost:hover{border-color:rgba(201,255,77,0.4);}
+
+  .section{padding:64px 0; border-top:1px solid var(--line);}
+  .kicker{color:var(--coral); font-size:12px; text-transform:uppercase; letter-spacing:0.14em; margin-bottom:10px;}
+  .sect-title{font-family:var(--font-display); font-size:28px; font-weight:400; margin-bottom:36px;}
+
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .about-grid p{color:var(--grey); font-size:15px;}
+  .stat-row{display:flex; gap:28px; margin-top:28px;}
+  .stat b{display:block; font-family:var(--font-display); font-size:26px; color:var(--acid);}
+  .stat span{font-size:12px; color:var(--grey); text-transform:uppercase; letter-spacing:0.04em;}
+
+  .services{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .svc{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px;}
+  .svc .icon{width:44px; height:44px; border-radius:12px; background:var(--void); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;}
+  .svc h3{font-family:var(--font-display); font-weight:400; font-size:19px; margin-bottom:10px;}
+  .svc p{color:var(--grey); font-size:14px; margin-bottom:14px;}
+  .svc ul{list-style:none; font-size:13px; color:var(--grey);}
+  .svc li{padding:5px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between;}
+  .svc li:first-child{border-top:none;}
+  .svc li b{color:var(--white); font-weight:600;}
+
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .step{border-top:2px solid var(--acid); padding-top:14px;}
+  .step .n{font-size:12px; color:var(--grey);}
+  .step h4{font-family:var(--font-display); font-weight:400; font-size:16px; margin:8px 0 6px;}
+  .step p{font-size:13px; color:var(--grey);}
+
+  .stack-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{background:var(--panel); border:1px solid var(--line); padding:9px 16px; border-radius:10px; font-size:13px;}
+
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .link{display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; text-decoration:none; transition:transform .15s ease, border-color .15s ease, background .15s ease;}
+  .link:hover{transform:translateY(-2px); border-color:rgba(201,255,77,0.4); background:var(--panel2);}
+  .link .icon{width:38px; height:38px; border-radius:10px; flex:none; display:flex; align-items:center; justify-content:center; background:var(--void); font-size:17px;}
+  .link .text .t{font-size:15px; font-weight:600;}
+  .link .text .s{font-size:12px; color:var(--grey); margin-top:2px;}
+  .link.primary{border-color:rgba(201,255,77,0.35); background:linear-gradient(120deg, rgba(201,255,77,0.08), rgba(255,107,74,0.06));}
+  .link.primary .icon{background:var(--acid); color:var(--void);}
+
+  footer{padding:34px 0; border-top:1px solid var(--line); text-align:center; color:var(--grey); font-size:13px;}
+
+  @media(max-width:760px){
+    .about-grid, .services, .contact-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    nav{gap:14px;}
+  }
+  @media(max-width:480px){
+    .steps{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">StaffiOffical</div>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#process">Процесс</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="avatar">S</div>
+    <h1>Делаю сайты и монтирую видео, <span>которые доводят до результата</span></h1>
+    <p>Студент, начинающий фрилансер. Беру заказы на лендинги, сайты-визитки, простые интернет-магазины и монтаж коротких роликов на 3-5 минут.</p>
+    <div class="badges">
+      <span class="badge">HTML / CSS / JS</span>
+      <span class="badge">WordPress</span>
+      <span class="badge">Premiere Pro</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="https://www.fl.ru/" target="_blank" rel="noopener">Заказать на FL.ru</a>
+      <a class="btn ghost" href="https://github.com/StaffiOffical" target="_blank" rel="noopener">Смотреть код на GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="kicker">О себе</div>
+    <div class="about-grid">
+      <p>Я студент, который совмещает учёбу с фрилансом. Начинал с небольших личных проектов, сейчас собираю портфолио и беру первые заказы. Работаю аккуратно, соблюдаю сроки, всегда на связи и не пропадаю после получения предоплаты.</p>
+      <p>Специализируюсь на двух направлениях — вёрстка сайтов и видеомонтаж. Не распыляюсь на всё подряд, поэтому в каждом направлении стараюсь делать действительно хорошо, а не поверхностно.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>2</b><span>направления работы</span></div>
+      <div class="stat"><b>3-5</b><span>дней на проект</span></div>
+      <div class="stat"><b>100%</b><span>предоплата обсуждается индивидуально</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="kicker">Что делаю</div>
+    <div class="sect-title">Услуги</div>
+    <div class="services">
+      <div class="svc">
+        <div class="icon">🖥️</div>
+        <h3>Сайты и лендинги</h3>
+        <p>Одностраничные и многостраничные сайты под ключ — от макета до публикации.</p>
+        <ul>
+          <li><span>Лендинг</span><b>от 5 000 ₽</b></li>
+          <li><span>Сайт-визитка</span><b>от 8 000 ₽</b></li>
+          <li><span>Простой магазин</span><b>от 15 000 ₽</b></li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="icon">🎬</div>
+        <h3>Видеомонтаж</h3>
+        <p>Монтаж коротких роликов — рекламные видео, влоги, обзоры на 3-5 минут.</p>
+        <ul>
+          <li><span>Рекламный ролик</span><b>от 3 000 ₽</b></li>
+          <li><span>Влог / обзор</span><b>от 2 500 ₽</b></li>
+          <li><span>Версия для сторис/Reels</span><b>+1 000 ₽</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="kicker">Как работаем</div>
+    <div class="sect-title">Процесс</div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h4>Бриф</h4>
+        <p>Обсуждаем задачу, референсы, сроки и бюджет</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h4>Прототип</h4>
+        <p>Показываю черновой вариант до финальной доработки</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h4>Правки</h4>
+        <p>Вношу правки по обратной связи, обычно 1-2 круга</p>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <h4>Сдача</h4>
+        <p>Передаю готовый результат в нужном формате</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="kicker">Инструменты</div>
+    <div class="sect-title">Стек</div>
+    <div class="stack-row">
+      <span class="chip">HTML5</span>
+      <span class="chip">CSS3</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">WordPress</span>
+      <span class="chip">Tilda</span>
+      <span class="chip">Figma</span>
+      <span class="chip">Adobe Premiere Pro</span>
+      <span class="chip">CapCut</span>
+      <span class="chip">Git / GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="kicker">Связь</div>
+    <div class="sect-title">Контакты</div>
+    <div class="contact-grid">
+      <a class="link primary" href="https://www.fl.ru/" target="_blank" rel="noopener">
+        <div class="icon">🧡</div>
+        <div class="text">
+          <div class="t">Профиль на FL.ru</div>
+          <div class="s">Заказать услугу через безопасную сделку</div>
+        </div>
+      </a>
+      <a class="link" href="https://github.com/StaffiOffical" target="_blank" rel="noopener">
+        <div class="icon">🐙</div>
+        <div class="text">
+          <div class="t">GitHub</div>
+          <div class="s">Исходный код проектов</div>
+        </div>
+      </a>
+      <a class="link" href="https://t.me/username" target="_blank" rel="noopener">
+        <div class="icon">💬</div>
+        <div class="text">
+          <div class="t">Telegram</div>
+          <div class="s">Быстрее всего отвечаю здесь</div>
+        </div>
+      </a>
+      <a class="link" href="mailto:email@example.com">
+        <div class="icon">✉️</div>
+        <div class="text">
+          <div class="t">Почта</div>
+          <div class="s">email@example.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>StaffiOffical · сайты и видеомонтаж · 2026</footer>
+
+</body>
+</html>
